@@ -59,28 +59,28 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 id="r-title" class="font-bold text-xl"></h2>
         <div class="flex gap-2">
-          <button id="btn-share" type="button" class="min-h-[40px] text-sm border rounded-lg px-3 py-1">Copy share link</button>
-          <button id="btn-export" type="button" class="min-h-[40px] text-sm border rounded-lg px-3 py-1">Export .md</button>
+          <button id="btn-share" type="button" class="min-h-[44px] text-sm border rounded-lg px-3 py-1">Copy share link</button>
+          <button id="btn-export" type="button" class="min-h-[44px] text-sm border rounded-lg px-3 py-1">Export .md</button>
         </div>
       </div>
       <div class="flex gap-2 mt-4 flex-wrap" role="tablist" aria-label="Study pack sections">
-        <button type="button" role="tab" aria-selected="true" data-tab="summary" class="rtab tab-active min-h-[40px] px-3 py-1 rounded-lg border text-sm">Summary</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="notes" class="rtab min-h-[40px] px-3 py-1 rounded-lg border text-sm">Notes</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="flashcards" class="rtab min-h-[40px] px-3 py-1 rounded-lg border text-sm">Flashcards</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="quiz" class="rtab min-h-[40px] px-3 py-1 rounded-lg border text-sm">Quiz</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="transcript" class="rtab min-h-[40px] px-3 py-1 rounded-lg border text-sm">Transcript</button>
+        <button type="button" role="tab" aria-selected="true" id="rtab-summary" aria-controls="tab-summary" data-tab="summary" class="rtab tab-active min-h-[44px] px-3 py-1 rounded-lg border text-sm">Summary</button>
+        <button type="button" role="tab" aria-selected="false" id="rtab-notes" aria-controls="tab-notes" data-tab="notes" class="rtab min-h-[44px] px-3 py-1 rounded-lg border text-sm">Notes</button>
+        <button type="button" role="tab" aria-selected="false" id="rtab-flashcards" aria-controls="tab-flashcards" data-tab="flashcards" class="rtab min-h-[44px] px-3 py-1 rounded-lg border text-sm">Flashcards</button>
+        <button type="button" role="tab" aria-selected="false" id="rtab-quiz" aria-controls="tab-quiz" data-tab="quiz" class="rtab min-h-[44px] px-3 py-1 rounded-lg border text-sm">Quiz</button>
+        <button type="button" role="tab" aria-selected="false" id="rtab-transcript" aria-controls="tab-transcript" data-tab="transcript" class="rtab min-h-[44px] px-3 py-1 rounded-lg border text-sm">Transcript</button>
       </div>
-      <div id="tab-summary" class="rtabpane mt-4 leading-relaxed max-w-[65ch]"></div>
-      <div id="tab-notes" class="rtabpane hidden mt-4"><pre class="notes text-sm leading-relaxed max-w-[65ch]"></pre></div>
-      <div id="tab-flashcards" class="rtabpane hidden mt-4">
+      <div id="tab-summary" role="tabpanel" aria-labelledby="rtab-summary" class="rtabpane mt-4 leading-relaxed max-w-[65ch]"></div>
+      <div id="tab-notes" role="tabpanel" aria-labelledby="rtab-notes" class="rtabpane hidden mt-4"><pre class="notes text-sm leading-relaxed max-w-[65ch]"></pre></div>
+      <div id="tab-flashcards" role="tabpanel" aria-labelledby="rtab-flashcards" class="rtabpane hidden mt-4">
         <div id="flash-card" role="button" tabindex="0" aria-label="Flashcard — press Enter or click to flip" class="card relative bg-indigo-50 border rounded-2xl h-56 flex items-center justify-center p-6 text-center">
-          <div class="face absolute inset-0 flex items-center justify-center p-6"><div><div class="text-xs text-slate-500 mb-2">Click or press Enter to flip</div><div id="flash-front" class="font-bold text-lg"></div></div></div>
+          <div class="face absolute inset-0 flex items-center justify-center p-6"><div><div class="text-xs text-slate-600 mb-2">Click or press Enter to flip</div><div id="flash-front" class="font-bold text-lg"></div></div></div>
           <div class="face back absolute inset-0 flex items-center justify-center p-6"><div id="flash-back"></div></div>
         </div>
         <div class="flex justify-between items-center mt-3"><button id="flash-prev" type="button" class="min-h-[44px] border rounded-lg px-3 py-1">← Prev</button><span id="flash-count" class="text-sm text-slate-500"></span><button id="flash-next" type="button" class="min-h-[44px] border rounded-lg px-3 py-1">Next →</button></div>
       </div>
-      <div id="tab-quiz" class="rtabpane hidden mt-4"></div>
-      <div id="tab-transcript" class="rtabpane hidden mt-4"><pre class="notes text-xs text-slate-600 max-h-96 overflow-auto"></pre></div>
+      <div id="tab-quiz" role="tabpanel" aria-labelledby="rtab-quiz" class="rtabpane hidden mt-4"></div>
+      <div id="tab-transcript" role="tabpanel" aria-labelledby="rtab-transcript" class="rtabpane hidden mt-4"><pre class="notes text-xs text-slate-600 max-h-96 overflow-auto"></pre></div>
     </div>
 
     <div class="mt-6 bg-indigo-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row gap-3 items-center justify-between">
@@ -113,8 +113,8 @@ $('#flash-card').onclick=()=>$('#flash-card').classList.toggle('flipped');
 $('#flash-card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#flash-card').classList.toggle('flipped')}});
 $('#flash-prev').onclick=()=>{fi=(fi-1+flashcards.length)%Math.max(flashcards.length,1);renderFlash()};
 $('#flash-next').onclick=()=>{fi=(fi+1)%Math.max(flashcards.length,1);renderFlash()};
-function renderQuiz(quiz){quizScore={answered:0,correct:0};$('#tab-quiz').innerHTML=quiz.length?quiz.map((q,qi)=>`<div class="border rounded-xl p-4 mb-3"><div class="font-semibold">${qi+1}. ${escapeHtml(q.question)}</div>${q.options.map((o,oi)=>`<button type="button" class="block w-full text-left border rounded-lg px-3 py-2 mt-2 hover:bg-slate-50" onclick="answer(this,${qi},${oi},${q.answer_index})">${escapeHtml(o)}</button>`).join('')}<div class="expl hidden text-sm mt-2 text-slate-600">${escapeHtml(q.explanation||'')}</div></div>`).join('')+'<div id="quiz-score" class="font-bold"></div>':'No quiz yet.'}
-window.answer=(btn,qi,oi,correct)=>{const wrap=btn.parentElement;wrap.querySelectorAll('button').forEach(b=>b.disabled=true);const ok=oi===correct;btn.classList.add(ok?'bg-green-100':'bg-red-100');wrap.querySelector('.expl').classList.remove('hidden');quizScore.answered++;if(ok)quizScore.correct++;const total=document.querySelectorAll('#tab-quiz > div').length-1;$('#quiz-score').textContent=`Score: ${quizScore.correct} / ${quizScore.answered}${quizScore.answered===total?' — done! 🎉':''}`}
+function renderQuiz(quiz){quizScore={answered:0,correct:0};$('#tab-quiz').innerHTML=quiz.length?quiz.map((q,qi)=>`<div class="border rounded-xl p-4 mb-3"><div class="font-semibold">${qi+1}. ${escapeHtml(q.question)}</div>${q.options.map((o,oi)=>`<button type="button" class="block w-full text-left border rounded-lg px-3 py-2 mt-2 hover:bg-slate-50" onclick="answer(this,${qi},${oi},${q.answer_index})">${escapeHtml(o)}</button>`).join('')}<div class="expl hidden text-sm mt-2 text-slate-600">${escapeHtml(q.explanation||'')}</div></div>`).join('')+'<div id="quiz-score" role="status" aria-live="polite" class="font-bold"></div>':'No quiz yet.'}
+window.answer=(btn,qi,oi,correct)=>{const wrap=btn.parentElement;wrap.querySelectorAll('button').forEach(b=>b.disabled=true);const ok=oi===correct;btn.classList.add(ok?'bg-green-100':'bg-red-100',ok?'border-green-700':'border-red-700');btn.textContent=(ok?'✓ Correct: ':'✗ Incorrect: ')+btn.textContent;wrap.querySelector('.expl').classList.remove('hidden');quizScore.answered++;if(ok)quizScore.correct++;const total=document.querySelectorAll('#tab-quiz > div').length-1;$('#quiz-score').textContent=`Score: ${quizScore.correct} / ${quizScore.answered}${quizScore.answered===total?' — done! 🎉':''}`}
 document.querySelectorAll('.rtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.rtab').forEach(x=>{x.classList.remove('tab-active');x.setAttribute('aria-selected','false')});b.classList.add('tab-active');b.setAttribute('aria-selected','true');document.querySelectorAll('.rtabpane').forEach(p=>p.classList.add('hidden'));$('#tab-'+b.dataset.tab).classList.remove('hidden')});
 $('#btn-generate').onclick=async()=>{const btn=$('#btn-generate');btn.disabled=true;try{let lectureId,title;setStatus('Step 1/2: fetching transcript…');
  if(MODE==='youtube'){const j=await api('/api/lectures',{method:'POST',body:JSON.stringify({sourceType:'youtube',url:$('#yt-url').value})});lectureId=j.id;title=j.title}
